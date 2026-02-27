@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кері байланыс</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #6a1bb9, #b388eb);
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:500px;
+}
+
+.card{
+  background:#d9c9f3;
+  border-radius:25px;
+  padding:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+  text-align:center;
+  letter-spacing:2px;
+}
+
+.topic{
+  background:white;
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+  margin:15px 0;
+}
+
+.topic input{
+  width:90%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+  text-align:center;
+}
+
+.buttons{
+  background:#4a148c;
+  padding:20px;
+  border-radius:25px;
+}
+
+.option{
+  background:#6a1bb9;
+  margin:15px 0;
+  padding:20px;
+  border-radius:40px;
+  color:white;
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.option:hover{
+  transform:scale(1.05);
+}
+
+.circle{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  margin-right:15px;
+}
+
+.red{background:#e57373;}
+.yellow{background:#ffcc80;}
+.green{background:#81c784;}
+
+.results{
+  background:white;
+  margin-top:20px;
+  padding:15px;
+  border-radius:20px;
+  font-size:16px;
+}
+
+.control-buttons{
+  margin-top:15px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.control-buttons button{
+  padding:10px 15px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:14px;
+  color:white;
+}
+
+.reset{background:#ff5252;}
+.full{background:#4caf50;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>КЕРІ БАЙЛАНЫС</h1>
+
+    <div class="topic">
+      <b>Сабақ тақырыбы:</b><br><br>
+      <input type="text" placeholder="Тақырыпты осы жерге жазыңыз">
+    </div>
+
+    <div class="buttons">
+      <div class="option" onclick="vote('bad')">
+        <div class="circle red"></div>
+        Түсінбедім 😢
+      </div>
+
+      <div class="option" onclick="vote('mid')">
+        <div class="circle yellow"></div>
+        Сұрағым бар 😐
+      </div>
+
+      <div class="option" onclick="vote('good')">
+        <div class="circle green"></div>
+        Бәрі түсінікті 😀
+      </div>
+    </div>
+
+    <div class="results">
+      <b>Нәтижелер:</b><br><br>
+      Түсінбедім: <span id="bad">0</span><br>
+      Сұрағым бар: <span id="mid">0</span><br>
+      Бәрі түсінікті: <span id="good">0</span><br><br>
+      <b>Жалпы жауап саны: <span id="total">0</span></b>
+    </div>
+
+    <div class="control-buttons">
+      <button class="reset" onclick="resetVotes()">Қайталау</button>
+      <button class="full" onclick="goFullScreen()">Толық экран</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let bad = 0;
+let mid = 0;
+let good = 0;
+
+function vote(type){
+  if(type === 'bad') bad++;
+  if(type === 'mid') mid++;
+  if(type === 'good') good++;
+
+  document.getElementById("bad").innerText = bad;
+  document.getElementById("mid").innerText = mid;
+  document.getElementById("good").innerText = good;
+  document.getElementById("total").innerText = bad + mid + good;
+}
+
+function resetVotes(){
+  bad = 0;
+  mid = 0;
+  good = 0;
+
+  document.getElementById("bad").innerText = 0;
+  document.getElementById("mid").innerText = 0;
+  document.getElementById("good").innerText = 0;
+  document.getElementById("total").innerText = 0;
+}
+
+function goFullScreen(){
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+</script>
+
+</body>
+</html>
